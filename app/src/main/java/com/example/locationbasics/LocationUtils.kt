@@ -56,16 +56,17 @@ class LocationUtils(val context: Context) {
         return fine && coarse
     }
 
-    fun reverseGeocodeLocation(location: LocationData) {
+    fun reverseGeocodeLocation(location: LocationData): String {
         val geocoder = Geocoder(context, Locale.getDefault())
         val coordinate = LatLng(location.latitude, location.longitude)
         val addresses: MutableList<Address>? =
             geocoder.getFromLocation(coordinate.latitude, coordinate.longitude, 1)
-        if (addresses?.isNotEmpty()==true){
+       return if (addresses?.isNotEmpty() == true) {
             addresses[0].getAddressLine(0)
-        }else{
+        } else {
             "Address not found"
         }
+
     }
 }
 
